@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suspicious Activity Detection</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="sidebar-title">Suspicious Activity Detection</h1>
+                <p class="sidebar-subtitle">Real-time video analysis</p>
+            </div>
+            <div class="sidebar-content">
+                <div class="upload-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Upload Video</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="upload-zone" id="uploadZone">
+                                <div class="upload-text">
+                                    <p class="upload-primary">Drag and drop your video here</p>
+                                    <p class="upload-secondary">or click to browse</p>
+                                </div>
+                                <input type="file" id="videoInput" accept="video/*" hidden>
+                            </div>
+                            <div class="file-info" id="fileInfo" style="display: none;">
+                                <div class="file-details">
+                                    <span class="file-name" id="fileName"></span>
+                                    <span class="file-size" id="fileSize"></span>
+                                </div>
+                                <button class="btn-remove" id="removeFile">Remove</button>
+                            </div>
+                            <div class="controls-section">
+                                <button class="btn btn-primary" id="startBtn" disabled>Start Analysis</button>
+                                <button class="btn btn-secondary" id="stopBtn" disabled>Stop</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="app-main">
+            <div class="content-header">
+                <h2>Live Analysis</h2>
+                <div class="status-badge" id="statusBadge">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Ready</span>
+                </div>
+            </div>
+
+            <div class="video-section" id="videoSection" style="display: none;">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="video-container">
+                            <img id="videoStream" alt="Video stream">
+                            <div class="video-overlay" id="videoOverlay">
+                                <div class="overlay-content">
+                                    <div class="prediction-box" id="predictionBox">
+                                        <div class="prediction-label" id="predictionLabel">Processing...</div>
+                                        <div class="prediction-confidence" id="predictionConfidence">0.00</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-section" id="statsSection" style="display: none;">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Frames Processed</div>
+                        <div class="stat-value" id="framesProcessed">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Detection Rate</div>
+                        <div class="stat-value" id="detectionRate">0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Processing Speed</div>
+                        <div class="stat-value" id="processingSpeed">0 fps</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

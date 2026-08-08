@@ -1,0 +1,21 @@
+Classification Report
+==================================================
+
+              precision    recall  f1-score   support
+
+      Normal       0.75      0.56      0.64        16
+    Abnormal       0.70      0.84      0.76        19
+
+    accuracy                           0.71        35
+   macro avg       0.72      0.70      0.70        35
+weighted avg       0.72      0.71      0.71        35
+
+
+Detailed Metrics:
+Accuracy: 0.7143
+Macro Avg Precision: 0.7228
+Macro Avg Recall: 0.7023
+Macro Avg F1-Score: 0.7024
+Weighted Avg Precision: 0.7205
+Weighted Avg Recall: 0.7143
+Weighted Avg F1-Score: 0.7075
